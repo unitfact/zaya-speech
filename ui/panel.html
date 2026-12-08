@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <title>Zaya Speech</title>
+  <link rel="stylesheet" href="panel.css" />
+</head>
+<body>
+  <main id="panel">
+    <label class="row switch-row">
+      <span class="text">
+        <span class="name">Субтитры</span>
+        <span id="status" class="sub"></span>
+      </span>
+      <input id="running" type="checkbox" class="switch" />
+    </label>
+
+    <div class="divider"></div>
+
+    <div class="row">
+      <span class="text">
+        <span class="name">Запись текста</span>
+        <span id="recStatus" class="sub"></span>
+      </span>
+      <button id="record" class="record" type="button"><span class="dot"></span><span id="recordLabel"></span></button>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="row">
+      <span class="name">Размер шрифта</span>
+      <div class="segmented" id="fontSize">
+        <button type="button" value="20">S</button>
+        <button type="button" value="26">M</button>
+        <button type="button" value="34">L</button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="name">Строк на экране</span>
+      <div class="segmented" id="lines">
+        <button type="button" value="2">2</button>
+        <button type="button" value="3">3</button>
+        <button type="button" value="4">4</button>
+      </div>
+    </div>
+    <label class="slider">
+      <span class="name">Фон субтитров</span>
+      <output id="opacityValue"></output>
+      <input id="opacity" type="range" min="0" max="100" step="1" />
+    </label>
+
+    <label class="row switch-row">
+      <span class="text">
+        <span class="name">Закрепить</span>
+        <span class="sub">клики проходят сквозь субтитры</span>
+      </span>
+      <input id="locked" type="checkbox" class="switch" />
+    </label>
+
+    <div class="divider"></div>
+
+    <div class="actions">
+      <button id="reset" type="button">Вернуть вниз экрана</button>
+      <button id="quit" type="button">Выход</button>
+    </div>
+  </main>
+  <script src="panel.js"></script>
+</body>
+</html>

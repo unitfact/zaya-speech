@@ -27,6 +27,9 @@ cargo tauri build
 
 Для разработки: `cargo tauri dev`.
 
+Windows-версию собирает GitHub Actions после каждого push в `main` (или вручную: Actions →
+Windows build → Run workflow). Готовые `zaya-speech.exe` и установщик — внизу страницы сборки, в разделе Artifacts.
+
 ## Управление
 
 Включите видео — субтитры появятся внизу экрана. Окно можно перетащить мышью куда удобно,

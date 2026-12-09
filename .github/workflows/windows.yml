@@ -1,0 +1,36 @@
+name: Windows build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      # Caches dependencies, build output and tauri-cli in ~/.cargo/bin between runs.
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install tauri-cli
+        run: if (-not (Get-Command cargo-tauri -ErrorAction SilentlyContinue)) { cargo install tauri-cli --version "^2" --locked }
+
+      - name: Test
+        working-directory: src-tauri
+        run: cargo test --lib
+
+      - name: Build
+        run: cargo tauri build --bundles nsis
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zaya-speech-windows
+          path: |
+            src-tauri/target/release/zaya-speech.exe
+            src-tauri/target/release/bundle/nsis/*-setup.exe
